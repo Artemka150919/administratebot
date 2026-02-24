@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  telegram-moderator:
+    build: .
+    container_name: telegram_moderator_bot
+    restart: unless-stopped
+    volumes:
+      # Сохранение логов вне контейнера
+      - ./logs:/app/logs
+      - ./deleted_messages_log.xlsx:/app/deleted_messages_log.xlsx
+      - ./error_log.xlsx:/app/error_log.xlsx
+      - ./bot_activity_log.xlsx:/app/bot_activity_log.xlsx
+    environment:
+      - TZ=UTC
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
