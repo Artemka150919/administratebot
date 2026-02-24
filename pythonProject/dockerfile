@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+
+# Установка рабочей директории
+WORKDIR /app
+
+# Установка системных зависимостей
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+# Копирование файлов зависимостей
+COPY requirements.txt .
+
+# Установка Python-зависимостей
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копирование кода бота
+COPY link_moderator.py .
+
+# Создание директорий для логов
+RUN mkdir -p /app/logs
+
+# Установка переменных окружения
+ENV PYTHONUNBUFFERED=1
+ENV TZ=UTC
+
+# Запуск бота
+CMD ["python", "link_moderator.py"]
